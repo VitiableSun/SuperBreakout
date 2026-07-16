@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Super Breakout</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Courier New', monospace;
+      color: #fff;
+    }
+    #ui-overlay {
+      display: flex;
+      justify-content: space-between;
+      width: 640px;
+      margin-bottom: 12px;
+      font-family: 'Courier New', monospace;
+      font-size: 28px;
+      font-weight: bold;
+      color: #fff;
+    }
+    #game-container {
+      position: relative;
+      border: 8px solid #333;
+      border-bottom: none;
+      background: #000;
+    }
+    canvas {
+      display: block;
+      background: #000;
+      border: none;
+    }
+    #mode-select {
+      margin-top: 16px;
+      display: flex;
+      gap: 12px;
+    }
+    .mode-btn {
+      background: #222;
+      color: #fff;
+      border: 2px solid #555;
+      padding: 8px 20px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .mode-btn:hover, .mode-btn.active {
+      background: #444;
+      border-color: #fff;
+    }
+    #message {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #aaa;
+      letter-spacing: 1px;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div id="ui-overlay">
+    <span id="score-left">0</span>
+    <span id="score-right">0</span>
+  </div>
+  <div id="game-container">
+    <canvas id="gameCanvas" width="640" height="560"></canvas>
+  </div>
+
+  <div id="mode-select">
+    <button class="mode-btn active" data-mode="classic">Classic</button>
+    <button class="mode-btn" data-mode="double">Double</button>
+    <button class="mode-btn" data-mode="cavity">Cavity</button>
+    <button class="mode-btn" data-mode="progressive">Progressive</button>
+  </div>
+  <div id="message">Press SPACE or click to start &bull; Mouse / Arrow Keys to move paddle</div>
+  <script src="game.js"></script>
+</body>
+</html>
